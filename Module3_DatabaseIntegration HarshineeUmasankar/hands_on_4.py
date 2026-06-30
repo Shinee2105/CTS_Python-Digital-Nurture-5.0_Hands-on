@@ -100,12 +100,19 @@ Example:
 100 enrollments
 = 101 queries
 
-This results in a large number of unnecessary database round-trips. The JOIN approach retrieves all required data using a single SQL query, making it significantly
-more efficient.
+1000 enrollments
+= 1001 queries
+
+10000 enrollments
+= 10001 queries
+
+This results in a large number of unnecessary database round-trips.
+
+The JOIN approach retrieves all required data using a single SQL query, making it significantly more efficient.
 
 In ORM frameworks, this problem is commonly caused by lazy loading.
-It can be avoided using eager loading techniques
-such as:
+
+It can be avoided using eager loading techniques such as:
 - JOIN
 - select_related() in Django
 - joinedload() in SQLAlchemy
