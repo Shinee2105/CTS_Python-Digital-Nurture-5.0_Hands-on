@@ -5,7 +5,9 @@ from sqlalchemy import (
     String,
     ForeignKey,
     Date,
-    DECIMAL
+    DECIMAL,
+    Boolean,
+    Time
 )
 
 from sqlalchemy.orm import declarative_base, relationship
@@ -46,6 +48,8 @@ class Student(Base):
         "Enrollment",
         back_populates="student"
     )
+
+    is_active = Column(Boolean, default=True)
 
 class Course(Base):
     __tablename__ = "courses"
@@ -99,3 +103,21 @@ class Professor(Base):
 
 Base.metadata.create_all(engine)
 print("Tables created ")
+
+class CourseSchedule(Base):
+    __tablename__ = "course_schedules"
+
+    schedule_id = Column(Integer, primary_key=True)
+
+    course_id = Column(
+        Integer,
+        ForeignKey("courses.course_id")
+    )
+
+    day_of_week = Column(String(20))
+
+    start_time = Column(Time)
+
+    end_time = Column(Time)
+
+    course = relationship("Course")
